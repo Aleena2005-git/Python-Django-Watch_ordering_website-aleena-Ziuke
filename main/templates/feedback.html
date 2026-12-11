@@ -1,0 +1,128 @@
+{% include 'menu.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Feedbacks | LUXE CHRONOS</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Body */
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0a1a40;
+    color: #fff;
+    margin: 0;
+    padding: 40px;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+}
+
+/* Heading luxury style */
+h2 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff; /* luxury white */
+    margin-bottom: 50px;
+}
+
+/* Feedback Card */
+.feedback {
+    margin-bottom: 25px;
+    background: #1a1a1a;
+    border-left: 4px solid #f5c16c; /* subtle gold accent */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.4); /* white glow on hover */
+}
+
+/* Feedback Header */
+.feedback-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff; /* white text */
+}
+
+.feedback-header div:first-child {
+    font-weight: 700;
+}
+
+/* Feedback Body */
+.feedback-body {
+    font-size: 16px;
+    line-height: 1.5;
+    background: #0d1a2b;
+    padding: 15px;
+    border-radius: 10px;
+    color: #fff; /* white text */
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* No Feedback */
+.no-feedback {
+    text-align: center;
+    color: #bbb;
+    font-size: 16px;
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .feedback-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>USER FEEDBACKS</h2>
+
+    {% if feedbacks %}
+        {% for feedback in feedbacks %}
+        <div class="feedback">
+            <div class="feedback-header">
+                <div>{{ feedback.user.username }} ({{ feedback.user.email }})</div>
+                <div>Order ID: #{{ feedback.order.id }}</div>
+            </div>
+            <div class="feedback-body">
+                <p>{{ feedback.comments }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-feedback">
+            <p>No feedbacks submitted yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

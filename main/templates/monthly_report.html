@@ -1,0 +1,183 @@
+{% include 'menu.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Sales Report | LUXE CHRONOS</title>
+
+<!-- Luxury font -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0a1a40;
+    color: #fff;
+    margin: 0;
+    padding: 40px;
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+/* Summary Cards */
+.summary {
+    display: flex;
+    gap: 30px;
+    justify-content: space-around;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFD700;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Sales Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #444;
+    text-align: left;
+}
+
+th {
+    background: #1a1a1a;
+    color: #FFD700;
+    font-weight: 700;
+}
+
+td {
+    background: #0d1a2b;
+    color: #fff;
+}
+
+tr:hover td {
+    background: #111;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Monthly Sales Report</h2>
+
+    <!-- Month Selector -->
+    <div style="margin-bottom: 40px; text-align: center;">
+        <form method="GET" style="display: flex; justify-content: center; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <label for="month" style="font-size: 18px; font-weight: 600;">Select Month:</label>
+            <select name="month" id="month" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #fff; background: #111; color: #fff; font-size: 16px; cursor: pointer;">
+                <option value="1" {% if selected_month == 1 %}selected{% endif %}>January</option>
+                <option value="2" {% if selected_month == 2 %}selected{% endif %}>February</option>
+                <option value="3" {% if selected_month == 3 %}selected{% endif %}>March</option>
+                <option value="4" {% if selected_month == 4 %}selected{% endif %}>April</option>
+                <option value="5" {% if selected_month == 5 %}selected{% endif %}>May</option>
+                <option value="6" {% if selected_month == 6 %}selected{% endif %}>June</option>
+                <option value="7" {% if selected_month == 7 %}selected{% endif %}>July</option>
+                <option value="8" {% if selected_month == 8 %}selected{% endif %}>August</option>
+                <option value="9" {% if selected_month == 9 %}selected{% endif %}>September</option>
+                <option value="10" {% if selected_month == 10 %}selected{% endif %}>October</option>
+                <option value="11" {% if selected_month == 11 %}selected{% endif %}>November</option>
+                <option value="12" {% if selected_month == 12 %}selected{% endif %}>December</option>
+            </select>
+            <label for="year" style="font-size: 18px; font-weight: 600;">Year:</label>
+            <input type="number" name="year" id="year" value="{{ selected_year }}" min="2020" max="2100" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #fff; background: #111; color: #fff; font-size: 16px; width: 100px;">
+            <button type="submit" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #fff; background: transparent; color: #fff; font-size: 16px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.background='#fff'; this.style.color='#000';" onmouseout="this.style.background='transparent'; this.style.color='#fff';">Filter</button>
+        </form>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary">
+        <div class="card">
+            <h3>Products Sold</h3>
+            <p>{{ total_products_sold }}</p>
+        </div>
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p>${{ total_revenue }}</p>
+        </div>
+    </div>
+
+    <!-- Products Sold Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity Sold</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in monthly_sales %}
+            <tr>
+                <td>{{ item.product__name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.total_amount }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align:center;">No sales this month.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

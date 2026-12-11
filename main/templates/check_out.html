@@ -1,0 +1,155 @@
+{% include 'togglemenu.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - LUXE CHRONOS</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0a1a40; /* dark luxury background */
+    color: #fff;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+/* Checkout Box */
+.checkout-box {
+    max-width: 700px;
+    margin: auto;
+    background: #111; /* dark panel */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* Heading */
+.checkout-box h2 {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Items */
+.item {
+    border-bottom: 1px solid #1a2a50;
+    padding: 15px 0;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+.item:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Total */
+.total {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: right;
+    margin: 30px 0;
+}
+
+/* Labels & Textarea */
+label {
+    font-weight: 600;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 8px;
+}
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    resize: none;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Payment Methods */
+.payment {
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+.payment input {
+    margin-right: 10px;
+}
+
+/* Confirm Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    .checkout-box {
+        padding: 30px 20px;
+    }
+    .checkout-box h2 {
+        font-size: 32px;
+    }
+    .item, .total, label, .payment {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="checkout-box">
+    <h2>Checkout</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for item in cart_items %}
+        <div class="item">
+            {{ item.product.name }} <br>
+            Qty: {{ item.quantity }} × ₹{{ item.product.price }}
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            Total: ₹{{ total_price }}
+        </div>
+
+        <label>Delivery Address</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <label>Payment Method</label>
+        <div class="payment">
+            <input type="radio" name="payment_method" value="COD" required> Cash on Delivery<br>
+            <input type="radio" name="payment_method" value="UPI"> UPI<br>
+            <input type="radio" name="payment_method" value="CARD"> Card
+        </div>
+
+        <button type="submit">Confirm Order</button>
+        
+    </form>
+</div>
+
+</body>
+</html>

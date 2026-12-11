@@ -1,0 +1,140 @@
+{% include 'togglemenu.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users</title>
+
+    <!-- Google Font (Luxury Style) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a1a40; /* Dark blue background */
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Page container */
+        .user-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 40px;
+        }
+
+        /* Page title */
+        .page-title {
+            text-align: center;
+            font-size: 52px;  /* Larger title */
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        /* Table styling */
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-table th {
+            padding: 28px 18px; /* Increased padding */
+            border-bottom: 3px solid #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 20px;    /* Larger header font */
+            text-align: left;
+            color: #fff;
+        }
+
+        .user-table td {
+            padding: 25px 18px;  /* Larger padding */
+            border-bottom: 1px solid #1a2a50;
+            font-size: 20px;     /* Larger text for Name, Email, Username */
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .user-table tr {
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .user-table tr:hover {
+            background: #fff;  /* Hover background white */
+            color: #000;       /* Hover text black */
+        }
+
+        .user-table tr:hover td {
+            color: #000;
+        }
+
+        /* Button */
+        .order-btn {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 14px 36px;  /* Bigger button */
+            font-family: inherit;
+            font-size: 16px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: #010101;
+            color: #f6efef;
+        }
+
+        /* Empty message */
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            font-style: italic;
+            font-size: 22px;  /* Larger empty message */
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="user-container">
+    <h2 class="page-title">Registered Users</h2>
+
+    <table class="user-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Orders</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.first_name }} {{ user.last_name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.username }}</td>
+                <td>
+                    <a href="{% url 'user_order_history' user.id %}">
+                        <button class="order-btn">Order History</button>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="no-data">No users found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

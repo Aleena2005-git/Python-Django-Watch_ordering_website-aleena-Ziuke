@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE CHRONOS</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    background: #0a1a40; /* Dark luxury blue */
+    color: #fff;
+}
+
+/* HEADER */
+header {
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: #000;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #fff;
+    letter-spacing: 3px;
+}
+
+/* HERO */
+.hero {
+    background: #0a1a40 url('https://images.pexels.com/photos/25003667/pexels-photo-25003667.jpeg?cs=srgb&dl=pexels-joachim-hoholm-371880152-25003667.jpg&fm=jpg') center/cover no-repeat fixed;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+}
+.hero-overlay {
+    background: rgba(0,0,0,0.7);
+    padding: 50px 30px;
+    border-radius: 15px;
+    max-width: 800px;
+}
+.site-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+.hero-small {
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: #f5c16c;
+    display: block;
+    margin-bottom: 10px;
+}
+.hero-heading {
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.hero-text {
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+.hero-btn {
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.hero-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.section-title h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+.section-title a {
+    color: #1e90ff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* COLLECTIONS */
+.collections {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    flex: 1 1 calc(50% - 10px);
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+    transition: all 0.3s ease;
+}
+.card:hover {
+    background: #000;
+}
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+.card:hover img {
+    opacity: 1;
+}
+.card .text {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+}
+.card h3 {
+    font-size: 24px;
+    margin: 0;
+}
+.card p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* PRODUCTS */
+.products {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.product {
+    flex: 1 1 calc(50% - 10px);
+    background: #111;
+    color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.product:hover {
+    background: #000;
+}
+.product-img {
+    width: 100%;
+    height: 220px;
+}
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+.product:hover .product-img img {
+    filter: brightness(0.85);
+}
+.product h4 {
+    margin: 12px 12px 4px;
+    font-size: 24px;
+}
+.product small {
+    margin: 0 12px;
+    display: block;
+    opacity: .7;
+}
+.price {
+    margin: 6px 12px 14px;
+    color: #f5c16c;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 14px;
+}
+
+/* POPUP MENU */
+.menu-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.menu-box .menu-content {
+    background: #111;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+.menu-box .menu-content a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 0;
+}
+.menu-box .menu-content a.register {
+    background: #1e90ff;
+    border-radius: 20px;
+    padding: 8px 16px;
+}
+.menu-box .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+    .collections, .products {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- TOGGLE MENU -->
+{% include 'togglemenu.html' %}
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-overlay">
+        <h1 class="site-title">LUXE CHRONOS</h1>
+        <small class="hero-small">EXCELLENCE DEFINED</small>
+        <h2 class="hero-heading">Timeless Precision</h2>
+        <p class="hero-text">Experience the pinnacle of Swiss horological engineering.</p>
+        <button class="hero-btn" onclick="document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });">
+            DISCOVER THE COLLECTION
+        </button>
+    </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+    <div class="section-title">
+        <h3>Curated Collections</h3>
+        <a href="{% url 'categories' %}">VIEW ALL</a>
+    </div>
+    <div class="collections">
+        {% for category in categories %}
+        <div class="card">
+            {% if category.image %}
+            <img src="{{ category.image.url }}" alt="{{ category.name }}">
+            {% endif %}
+            <div class="text">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section>
+    <div class="section-title">
+        <h3>Featured Timepieces</h3>
+        <span>EXPLORE</span>
+    </div>
+    <div class="products">
+        {% for product in featured_products %}
+        <div class="product">
+            <div class="product-img">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </div>
+            <h4>{{ product.name }}</h4>
+            <small>{{ product.description }}</small>
+            <div class="price">₹{{ product.price }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2026 LUXE CHRONOS. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu-box');
+    menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+</script>
+
+</body>
+</html>

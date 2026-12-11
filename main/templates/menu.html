@@ -1,0 +1,92 @@
+<header>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <h1>LUXE CHRONOS</h1>
+</header>
+
+<!-- Popup Menu -->
+<div id="menu-box" class="menu-box">
+    <div class="menu-content">
+        <span class="close" onclick="toggleMenu()">&times;</span>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'mens_watches' %}">Men's Watches</a>
+        <a href="{% url 'womens_watches' %}">Women's Watches</a>
+        {% if user.is_authenticated %}
+        {% if user.is_superuser %}
+        <a href="{% url 'categories' %}">Manage Categories</a>
+        <a href="">Manage Products</a>
+        <a href="{% url 'monthly_report' %}">Monthly Report</a>
+        <a href="{% url 'admin_order_history' %}">All orders</a>
+        <a href="{% url 'feedback' %}">feedbacks</a>
+        <a href="{% url 'user_views' %}">Registered Users</a>
+        {% else %}
+        <a href="">Browse Products</a>
+        <a  href="{% url 'cart_view' %}">Cart</a>
+        <a href="{% url 'order_history' %}">My orders</a>
+        
+        {% endif %}
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}" class="register">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+
+<style>
+    
+/* POPUP MENU */
+.menu-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(244, 234, 234);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.menu-box .menu-content {
+    background: #111;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+.menu-box .menu-content a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 0;
+}
+.menu-box .menu-content a.register {
+    background: #1e90ff;
+    border-radius: 20px;
+    padding: 8px 16px;
+}
+.menu-box .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #fff;
+}
+/* Hamburger */
+.hamburger {
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+}
+</style>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu-box');
+    menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+</script>
